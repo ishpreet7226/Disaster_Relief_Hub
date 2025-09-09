@@ -1,0 +1,198 @@
+[
+  {
+    "id": "1",
+    "name": "Rajpura Community Center",
+    "address": "Near Bus Stand, Rajpura, Punjab 140401",
+    "coordinates": {
+      "lat": 30.4784,
+      "lng": 76.5925
+    },
+    "capacity": 200,
+    "currentOccupancy": 45,
+    "availability": "available",
+    "phone": "0172-2704100",
+    "amenities": [
+      "Beds and cots",
+      "Food and water",
+      "Medical assistance",
+      "Pet-friendly",
+      "Wheelchair accessible",
+      "WiFi",
+      "Charging stations",
+      "Sanitation facilities"
+    ],
+    "hours": "24/7",
+    "lastUpdated": "2024-01-15T20:30:00Z",
+    "notes": "Main emergency shelter in Rajpura with full amenities. Medical staff on-site during emergencies."
+  },
+  {
+    "id": "2",
+    "name": "Government Senior Secondary School",
+    "address": "Railway Road, Rajpura, Punjab 140401",
+    "coordinates": {
+      "lat": 30.4850,
+      "lng": 76.5980
+    },
+    "capacity": 150,
+    "currentOccupancy": 120,
+    "availability": "limited",
+    "phone": "0172-2704101",
+    "amenities": [
+      "Classroom sleeping areas",
+      "Cafeteria with food service",
+      "Basic medical supplies",
+      "Wheelchair accessible",
+      "Parking available",
+      "Sanitation facilities"
+    ],
+    "hours": "24/7",
+    "lastUpdated": "2024-01-15T20:15:00Z",
+    "notes": "School converted to emergency shelter. Limited pet accommodation."
+  },
+  {
+    "id": "3",
+    "name": "Gurudwara Sahib Rajpura",
+    "address": "Main Bazaar, Rajpura, Punjab 140401",
+    "coordinates": {
+      "lat": 30.4720,
+      "lng": 76.5900
+    },
+    "capacity": 75,
+    "currentOccupancy": 30,
+    "availability": "available",
+    "phone": "0172-2704102",
+    "amenities": [
+      "Langar hall",
+      "Kitchen facilities",
+      "Basic supplies",
+      "Wheelchair accessible",
+      "Quiet area for families",
+      "Prayer facilities"
+    ],
+    "hours": "6:00 AM - 10:00 PM",
+    "notes": "Gurudwara providing basic shelter and langar. Volunteers available for assistance."
+  },
+  {
+    "id": "4",
+    "name": "Rajpura Public Library",
+    "address": "Near Police Station, Rajpura, Punjab 140401",
+    "coordinates": {
+      "lat": 30.4800,
+      "lng": 76.5850
+    },
+    "capacity": 100,
+    "currentOccupancy": 85,
+    "availability": "limited",
+    "phone": "0172-2704103",
+    "amenities": [
+      "Reading room area",
+      "Computer access",
+      "WiFi",
+      "Wheelchair accessible",
+      "Quiet study areas",
+      "Charging stations"
+    ],
+    "hours": "8:00 AM - 8:00 PM",
+    "lastUpdated": "2024-01-15T20:00:00Z",
+    "notes": "Library providing quiet space and internet access. Limited sleeping arrangements."
+  },
+  {
+    "id": "5",
+    "name": "Rajpura Sports Complex",
+    "address": "Near Railway Station, Rajpura, Punjab 140401",
+    "coordinates": {
+      "lat": 30.4750,
+      "lng": 76.6000
+    },
+    "capacity": 300,
+    "currentOccupancy": 50,
+    "availability": "available",
+    "phone": "0172-2704104",
+    "amenities": [
+      "Large gymnasium",
+      "Shower facilities",
+      "Food service",
+      "Medical station",
+      "Pet-friendly area",
+      "Wheelchair accessible",
+      "Parking",
+      "WiFi",
+      "Sanitation facilities"
+    ],
+    "hours": "24/7",
+    "lastUpdated": "2024-01-15T20:45:00Z",
+    "notes": "Large sports facility with full amenities. Best equipped for long-term shelter needs."
+  },
+  {
+    "id": "6",
+    "name": "Bhadson Community Center",
+    "address": "Bhadson Village, Near Rajpura, Punjab 140401",
+    "coordinates": {
+      "lat": 30.4600,
+      "lng": 76.5800
+    },
+    "capacity": 125,
+    "currentOccupancy": 125,
+    "availability": "full",
+    "phone": "0172-2704105",
+    "amenities": [
+      "Multi-purpose room",
+      "Kitchen",
+      "Basic supplies",
+      "Wheelchair accessible",
+      "Sanitation facilities"
+    ],
+    "hours": "24/7",
+    "lastUpdated": "2024-01-15T20:20:00Z",
+    "notes": "Currently at capacity. Check back for availability updates."
+  },
+  {
+    "id": "7",
+    "name": "Dera Bassi Relief Center",
+    "address": "NH-1, Dera Bassi, Punjab 140507",
+    "coordinates": {
+      "lat": 30.4500,
+      "lng": 76.5500
+    },
+    "capacity": 180,
+    "currentOccupancy": 90,
+    "availability": "available",
+    "phone": "0172-2704106",
+    "amenities": [
+      "Large hall",
+      "Food service",
+      "Medical assistance",
+      "Wheelchair accessible",
+      "Parking",
+      "WiFi",
+      "Sanitation facilities"
+    ],
+    "hours": "24/7",
+    "lastUpdated": "2024-01-15T20:10:00Z",
+    "notes": "Relief center on NH-1 for travelers and local residents."
+  },
+  {
+    "id": "8",
+    "name": "Zirakpur Emergency Shelter",
+    "address": "Near Zirakpur Bus Stand, Punjab 140603",
+    "coordinates": {
+      "lat": 30.5000,
+      "lng": 76.6200
+    },
+    "capacity": 160,
+    "currentOccupancy": 40,
+    "availability": "available",
+    "phone": "0172-2704107",
+    "amenities": [
+      "Community hall",
+      "Kitchen facilities",
+      "Basic medical supplies",
+      "Wheelchair accessible",
+      "Parking",
+      "WiFi"
+    ],
+    "hours": "24/7",
+    "lastUpdated": "2024-01-15T20:35:00Z",
+    "notes": "Emergency shelter for Zirakpur area residents and commuters."
+  }
+]

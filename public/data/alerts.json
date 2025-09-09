@@ -1,0 +1,120 @@
+[
+  {
+    "id": "1",
+    "title": "Monsoon Alert - Heavy Rainfall Expected",
+    "description": "Heavy rainfall and thunderstorms expected in Rajpura and surrounding areas. Potential flooding in low-lying areas.",
+    "severity": "high",
+    "type": "weather",
+    "location": "Rajpura, Punjab",
+    "timestamp": "2024-01-15T10:30:00Z",
+    "expires": "2024-01-16T18:00:00Z",
+    "status": "active",
+    "affectedAreas": ["Rajpura", "Patiala", "Ambala", "Chandigarh"],
+    "instructions": [
+      "Avoid low-lying areas and waterlogged streets",
+      "Do not drive through flooded areas",
+      "Stay indoors during heavy rainfall",
+      "Keep emergency supplies ready",
+      "Monitor IMD weather updates"
+    ],
+    "coordinates": {
+      "lat": 30.4784,
+      "lon": 76.5925,
+      "radius": 25
+    }
+  },
+  {
+    "id": "2",
+    "title": "Power Grid Maintenance - PSPCL",
+    "description": "Scheduled maintenance by Punjab State Power Corporation Limited causing power outage in Rajpura and nearby villages.",
+    "severity": "medium",
+    "type": "infrastructure",
+    "location": "Rajpura, Punjab",
+    "timestamp": "2024-01-15T14:20:00Z",
+    "expires": "2024-01-17T08:00:00Z",
+    "status": "active",
+    "affectedAreas": ["Rajpura", "Bhadson", "Dera Bassi", "Zirakpur"],
+    "instructions": [
+      "Use backup power sources if available",
+      "Conserve mobile phone battery",
+      "Report power emergencies to PSPCL helpline: 1912",
+      "Keep emergency lights ready"
+    ],
+    "coordinates": {
+      "lat": 30.4784,
+      "lon": 76.5925,
+      "radius": 15
+    }
+  },
+  {
+    "id": "3",
+    "title": "NH-1 Highway Closure",
+    "description": "National Highway 1 closed near Rajpura due to road construction. Heavy traffic expected on alternative routes.",
+    "severity": "medium",
+    "type": "transportation",
+    "location": "NH-1, Rajpura",
+    "timestamp": "2024-01-15T16:45:00Z",
+    "expires": "2024-01-16T12:00:00Z",
+    "status": "active",
+    "affectedAreas": ["NH-1", "Rajpura Bypass", "Patiala Road"],
+    "instructions": [
+      "Use alternative routes via Patiala or Ambala",
+      "Allow extra travel time for Delhi-Chandigarh route",
+      "Follow traffic police directions",
+      "Avoid peak hours if possible"
+    ],
+    "coordinates": {
+      "lat": 30.4784,
+      "lon": 76.5925,
+      "radius": 10
+    }
+  },
+  {
+    "id": "4",
+    "title": "Heat Wave Warning",
+    "description": "Extreme heat conditions expected in Punjab region. Temperature may reach 45°C.",
+    "severity": "high",
+    "type": "weather",
+    "location": "Punjab Region",
+    "timestamp": "2024-01-15T08:15:00Z",
+    "expires": "2024-01-18T12:00:00Z",
+    "status": "active",
+    "affectedAreas": ["Rajpura", "Patiala", "Chandigarh", "Ambala"],
+    "instructions": [
+      "Stay indoors during peak hours (11 AM - 4 PM)",
+      "Drink plenty of water",
+      "Wear light, loose clothing",
+      "Avoid outdoor activities",
+      "Check on elderly and vulnerable people"
+    ],
+    "coordinates": {
+      "lat": 30.4784,
+      "lon": 76.5925,
+      "radius": 50
+    }
+  },
+  {
+    "id": "5",
+    "title": "Emergency Relief Center Open",
+    "description": "Emergency relief center opened at Rajpura Community Center due to recent flooding in nearby villages.",
+    "severity": "medium",
+    "type": "shelter",
+    "location": "Rajpura Community Center",
+    "timestamp": "2024-01-15T18:30:00Z",
+    "expires": null,
+    "status": "active",
+    "affectedAreas": ["Rajpura", "Bhadson", "Dera Bassi", "Zirakpur"],
+    "instructions": [
+      "Bring essential items only",
+      "Pets are welcome",
+      "Check in at the main entrance",
+      "Follow staff instructions for safety",
+      "Contact: 0172-2704100 for assistance"
+    ],
+    "coordinates": {
+      "lat": 30.4784,
+      "lon": 76.5925,
+      "radius": 20
+    }
+  }
+]
