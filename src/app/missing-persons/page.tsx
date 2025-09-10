@@ -86,18 +86,18 @@ export default function MissingPersonsPage() {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-600"></div>
       </div>
     )
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-gray-900">Missing Persons</h1>
+      <div className="flex justify-between items-center bg-white p-6 rounded-lg shadow-sm">
+        <h1 className="text-3xl font-bold text-sky-600">Missing Persons</h1>
         <button
           onClick={() => setShowForm(true)}
-          className="flex items-center space-x-2 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors duration-200"
+          className="flex items-center space-x-2 px-4 py-2 bg-sky-600 text-white rounded-md hover:bg-sky-700 transition-colors duration-200"
         >
           <PlusIcon className="h-5 w-5" />
           <span>Add Person</span>
@@ -115,7 +115,7 @@ export default function MissingPersonsPage() {
                 placeholder="Search by name, location, or description..."
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
               />
             </div>
           </div>
@@ -131,7 +131,7 @@ export default function MissingPersonsPage() {
                 onClick={() => setFilterStatus(option.value as 'all' | 'missing' | 'found' | 'safe')}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
                   filterStatus === option.value
-                    ? 'bg-red-600 text-white'
+                    ? 'bg-sky-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
@@ -462,7 +462,7 @@ function PersonForm({ person, onClose, onSave }: PersonFormProps) {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 disabled:opacity-50 transition-colors duration-200"
+                className="px-4 py-2 bg-sky-600 text-white rounded-md hover:bg-sky-700 disabled:opacity-50 transition-colors duration-200"
               >
                 {saving ? 'Saving...' : person ? 'Update' : 'Add Person'}
               </button>

@@ -105,15 +105,15 @@ export default function WeatherPage() {
   if (loading && !weatherData) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-600"></div>
       </div>
     )
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-gray-900">Weather & Environmental Conditions</h1>
+      <div className="flex justify-between items-center bg-white p-6 rounded-lg shadow-sm">
+        <h1 className="text-3xl font-bold text-sky-600">Weather & Environmental Conditions</h1>
         <button
           onClick={loadWeatherData}
           disabled={loading}

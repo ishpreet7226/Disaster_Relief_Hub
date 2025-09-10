@@ -26,7 +26,7 @@ export default function Navbar() {
   const pathname = usePathname()
 
   return (
-    <nav className="bg-red-600 shadow-lg">
+    <nav className="bg-sky-600 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
@@ -46,8 +46,8 @@ export default function Navbar() {
                     href={item.href}
                     className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 flex items-center space-x-2 ${
                       isActive
-                        ? 'bg-white text-red-600'
-                        : 'text-white hover:bg-red-700 hover:text-white'
+                        ? 'bg-white text-sky-600'
+                        : 'text-white hover:bg-sky-700 hover:text-white'
                     }`}
                   >
                     <item.icon className="h-4 w-4" />
@@ -62,7 +62,7 @@ export default function Navbar() {
           <div className="md:hidden">
             <button
               type="button"
-              className="bg-red-700 inline-flex items-center justify-center p-2 rounded-md text-white hover:text-white hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+              className="bg-sky-700 inline-flex items-center justify-center p-2 rounded-md text-white hover:text-white hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
               aria-controls="mobile-menu"
               aria-expanded="false"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -89,8 +89,8 @@ export default function Navbar() {
                 href={item.href}
                 className={`block px-3 py-2 rounded-md text-base font-medium transition-all duration-200 flex items-center space-x-3 ${
                   isActive
-                    ? 'bg-white text-red-600'
-                    : 'text-white hover:bg-red-700 hover:text-white'
+                    ? 'bg-white text-sky-600'
+                    : 'text-white hover:bg-sky-700 hover:text-white'
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
               >

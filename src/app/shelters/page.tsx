@@ -112,13 +112,30 @@ export default function SheltersPage() {
         setError('Showing cached data. Refreshing...')
       }
       
-      const response = await fetch('/data/shelters.json')
+      // Build query parameters
+      const params = new URLSearchParams()
+      if (userLocation) {
+        params.append('lat', userLocation.lat.toString())
+        params.append('lng', userLocation.lon.toString())
+        params.append('radius', maxDistance.toString())
+      }
+      if (filterStatus !== 'all') {
+        params.append('status', filterStatus)
+      }
+      
+      const response = await fetch(`/api/shelters?${params.toString()}`)
       
       if (!response.ok) {
         throw new Error('Failed to fetch shelters')
       }
       
-      const data = await response.json()
+      const result = await response.json()
+      
+      if (!result.success) {
+        throw new Error(result.error || 'Failed to fetch shelters')
+      }
+      
+      const data = result.data as Shelter[]
       
       // Cache the data in IndexedDB
       await shelterCache.set('shelters', data)
@@ -172,15 +189,15 @@ export default function SheltersPage() {
   if (loading && shelters.length === 0) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-600"></div>
       </div>
     )
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-gray-900">Shelter Finder</h1>
+      <div className="flex justify-between items-center bg-white p-6 rounded-lg shadow-sm">
+        <h1 className="text-3xl font-bold text-sky-600">Shelter Finder</h1>
         <div className="flex space-x-3">
           <button
             onClick={() => setShowAllShelters(!showAllShelters)}
@@ -195,7 +212,7 @@ export default function SheltersPage() {
           <button
             onClick={fetchShelters}
             disabled={loading}
-            className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 disabled:opacity-50 transition-colors duration-200"
+            className="px-4 py-2 bg-sky-600 text-white rounded-md hover:bg-sky-700 disabled:opacity-50 transition-colors duration-200"
           >
             {loading ? 'Refreshing...' : 'Refresh'}
           </button>
@@ -239,7 +256,7 @@ export default function SheltersPage() {
                 onClick={() => setFilterStatus(option.value as 'all' | 'open' | 'full')}
                 className={`px-3 py-1 rounded-full text-sm font-medium transition-colors duration-200 ${
                   filterStatus === option.value
-                    ? 'bg-red-600 text-white'
+                    ? 'bg-sky-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
@@ -253,7 +270,7 @@ export default function SheltersPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Map */}
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-gray-900">Map View</h2>
+          <h2 className="text-lg font-semibold text-sky-600">Map View</h2>
           <div className="bg-white rounded-lg shadow overflow-hidden">
             <MapComponent 
               shelters={filteredShelters}
@@ -265,7 +282,7 @@ export default function SheltersPage() {
 
         {/* Shelter List */}
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-gray-900">
+          <h2 className="text-lg font-semibold text-sky-600">
             Shelters ({filteredShelters.length})
           </h2>
           <div className="space-y-3 max-h-96 overflow-y-auto">
@@ -274,7 +291,7 @@ export default function SheltersPage() {
                 key={shelter.id}
                 className={`bg-white rounded-lg shadow border-l-4 ${
                   selectedShelter?.id === shelter.id
-                    ? 'border-red-500 bg-red-50'
+                    ? 'border-sky-500 bg-sky-50'
                     : 'border-gray-200 hover:border-gray-300'
                 } cursor-pointer transition-colors duration-200`}
                 onClick={() => setSelectedShelter(shelter)}
@@ -339,7 +356,7 @@ export default function SheltersPage() {
                     <div className="ml-4">
                       <a
                         href={`tel:${shelter.phone}`}
-                        className="flex items-center justify-center w-10 h-10 bg-red-600 text-white rounded-full hover:bg-red-700 transition-colors duration-200"
+                        className="flex items-center justify-center w-10 h-10 bg-sky-600 text-white rounded-full hover:bg-sky-700 transition-colors duration-200"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <PhoneIcon className="h-5 w-5" />
@@ -356,21 +373,21 @@ export default function SheltersPage() {
       {/* Selected Shelter Details */}
       {selectedShelter && (
         <div className="bg-white rounded-lg shadow p-6">
-          <h3 className="text-xl font-semibold text-gray-900 mb-4">
+          <h3 className="text-xl font-semibold text-sky-600 mb-4">
             {selectedShelter.name} - Details
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium text-gray-900 mb-2">Contact Information</h4>
+              <h4 className="font-medium text-sky-600 mb-2">Contact Information</h4>
               <div className="space-y-2 text-sm text-gray-600">
                 <p><strong>Address:</strong> {selectedShelter.address}</p>
                 <p><strong>City:</strong> {selectedShelter.city}, {selectedShelter.state} {selectedShelter.zip}</p>
-                <p><strong>Phone:</strong> <a href={`tel:${selectedShelter.phone}`} className="text-red-600 hover:text-red-700">{selectedShelter.phone}</a></p>
+                <p><strong>Phone:</strong> <a href={`tel:${selectedShelter.phone}`} className="text-sky-600 hover:text-sky-700">{selectedShelter.phone}</a></p>
                 <p><strong>Hours:</strong> {selectedShelter.hours}</p>
               </div>
             </div>
             <div>
-              <h4 className="font-medium text-gray-900 mb-2">Capacity & Amenities</h4>
+              <h4 className="font-medium text-sky-600 mb-2">Capacity & Amenities</h4>
               <div className="space-y-2 text-sm text-gray-600">
                 <p><strong>Capacity:</strong> {selectedShelter.capacity} people</p>
                 <p><strong>Current Occupancy:</strong> {selectedShelter.currentOccupancy} people</p>

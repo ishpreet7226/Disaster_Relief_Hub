@@ -108,37 +108,30 @@ export default function AlertsPage() {
         setError('Showing cached data. Refreshing...')
       }
       
-      const response = await fetch('/data/alerts.json')
+      // Build query parameters
+      const params = new URLSearchParams()
+      if (userLocation) {
+        params.append('location', `${userLocation.lat},${userLocation.lon}`)
+      }
+      
+      const response = await fetch(`/api/alerts?${params.toString()}`)
       
       if (!response.ok) {
         throw new Error('Failed to fetch alerts')
       }
       
-      const data = await response.json()
+      const result = await response.json()
       
-      // Dynamically update timestamps to appear real-time
-      const now = new Date()
-      const processedData = data.map((alert: Alert) => {
-        const originalTimestamp = new Date(alert.timestamp)
-        const originalExpires = new Date(alert.expires)
-        const durationMs = originalExpires.getTime() - originalTimestamp.getTime()
-        
-        // Set new timestamp to be recent (within the last 2 hours)
-        const randomMinutesAgo = Math.floor(Math.random() * 120) // 0-120 minutes ago
-        const newTimestamp = new Date(now.getTime() - (randomMinutesAgo * 60 * 1000))
-        const newExpires = new Date(newTimestamp.getTime() + durationMs)
-        
-        return {
-          ...alert,
-          timestamp: newTimestamp.toISOString(),
-          expires: newExpires.toISOString(),
-        }
-      })
+      if (!result.success) {
+        throw new Error(result.error || 'Failed to fetch alerts')
+      }
       
-      // Cache the processed data in IndexedDB
-      await alertCache.set('alerts', processedData)
+      const data = result.data as Alert[]
       
-      setAlerts(processedData as Alert[])
+      // Cache the data in IndexedDB
+      await alertCache.set('alerts', data)
+      
+      setAlerts(data)
       setLastUpdated(new Date())
       setError(null)
     } catch (err) {
@@ -217,15 +210,15 @@ export default function AlertsPage() {
   if (loading && alerts.length === 0) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sky-600"></div>
       </div>
     )
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-gray-900">Emergency Alerts</h1>
+      <div className="flex justify-between items-center bg-white p-6 rounded-lg shadow-sm">
+        <h1 className="text-3xl font-bold text-sky-600">Emergency Alerts</h1>
         <div className="flex space-x-3">
           <button
             onClick={() => setShowAllAlerts(!showAllAlerts)}
@@ -240,7 +233,7 @@ export default function AlertsPage() {
           <button
             onClick={fetchAlerts}
             disabled={loading}
-            className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 disabled:opacity-50 transition-colors duration-200"
+            className="px-4 py-2 bg-sky-600 text-white rounded-md hover:bg-sky-700 disabled:opacity-50 transition-colors duration-200"
           >
             {loading ? 'Refreshing...' : 'Refresh'}
           </button>

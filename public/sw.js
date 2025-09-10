@@ -10,8 +10,9 @@ const urlsToCache = [
   '/missing-persons',
   '/offline',
   '/manifest.json',
-  '/data/alerts.json',
-  '/data/shelters.json',
+  '/api/alerts',
+  '/api/shelters',
+  '/api/weather',
   '/icons/icon-192x192.svg',
   '/icons/icon-512x512.svg'
 ]

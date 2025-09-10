@@ -16,7 +16,7 @@ const features = [
     description: 'Stay informed with real-time emergency alerts and warnings in your area.',
     icon: ExclamationTriangleIcon,
     href: '/alerts',
-    color: 'bg-red-500'
+    color: 'bg-sky-500'
   },
   {
     name: 'Weather & Environment',
@@ -54,16 +54,16 @@ export default function HomePage() {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl md:text-6xl">
+            <h1 className="text-4xl font-bold text-sky-600 sm:text-5xl md:text-6xl">
               Disaster Relief Hub
             </h1>
-            <p className="mt-6 max-w-3xl mx-auto text-xl text-gray-600 sm:text-2xl">
+            <p className="mt-6 max-w-3xl mx-auto text-xl text-sky-700 sm:text-2xl">
               Your comprehensive emergency response companion. Stay safe, stay informed, and stay connected during disasters.
             </p>
             <div className="mt-10 flex justify-center">
               <Link
                 href="/alerts"
-                className="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                className="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-md text-white bg-sky-600 hover:bg-sky-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
               >
                 <ExclamationTriangleIcon className="h-6 w-6 mr-2" />
                 View Emergency Alerts
@@ -83,21 +83,21 @@ export default function HomePage() {
         {/* PWA Features */}
         <div className="bg-white rounded-lg shadow-lg p-8 mb-16">
           <div className="flex items-center space-x-3 mb-6">
-            <ShieldCheckIcon className="h-8 w-8 text-red-500" />
-            <h2 className="text-2xl font-bold text-gray-900">Progressive Web App Features</h2>
+            <ShieldCheckIcon className="h-8 w-8 text-sky-500" />
+            <h2 className="text-2xl font-bold text-sky-600">Progressive Web App Features</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex items-center space-x-4">
               <WifiIcon className="h-8 w-8 text-blue-500" />
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">Offline Capability</h3>
+                <h3 className="text-lg font-semibold text-sky-600">Offline Capability</h3>
                 <p className="text-gray-600">Works offline with cached data and syncs when connection is restored</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <ShieldCheckIcon className="h-8 w-8 text-red-500" />
+              <ShieldCheckIcon className="h-8 w-8 text-sky-500" />
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">Installable</h3>
+                <h3 className="text-lg font-semibold text-sky-600">Installable</h3>
                 <p className="text-gray-600">Install on any device for quick access during emergencies</p>
               </div>
             </div>
@@ -106,12 +106,12 @@ export default function HomePage() {
 
         {/* Current Status Dashboard */}
         <div className="bg-white rounded-lg shadow-lg p-8 mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8">Current Status</h2>
+          <h2 className="text-2xl font-bold text-sky-600 mb-8">Current Status</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
               <div className="flex justify-center mb-4">
-                <div className="p-4 bg-red-100 rounded-full">
-                  <ExclamationTriangleIcon className="h-8 w-8 text-red-600" />
+                <div className="p-4 bg-sky-100 rounded-full">
+                  <ExclamationTriangleIcon className="h-8 w-8 text-sky-600" />
                 </div>
               </div>
               <div className="text-3xl font-bold text-gray-900 mb-2">4</div>
@@ -162,13 +162,13 @@ export default function HomePage() {
                 <div className={`p-4 rounded-lg ${feature.color} text-white mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <feature.icon className="h-8 w-8" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-red-600 transition-colors">
+                <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-sky-600 transition-colors">
                   {feature.name}
                 </h3>
                 <p className="text-gray-600 leading-relaxed">
                   {feature.description}
                 </p>
-                <div className="mt-6 text-red-600 font-medium group-hover:text-red-700">
+                <div className="mt-6 text-sky-600 font-medium group-hover:text-sky-700">
                   Learn more →
                 </div>
               </div>
@@ -177,32 +177,32 @@ export default function HomePage() {
         </div>
 
         {/* Emergency Contacts */}
-        <div className="bg-red-50 border-2 border-red-200 rounded-lg p-8">
-          <h3 className="text-2xl font-bold text-red-800 mb-6">Emergency Contacts - Punjab, India</h3>
+        <div className="bg-sky-50 border-2 border-sky-200 rounded-lg p-8">
+          <h3 className="text-2xl font-bold text-sky-800 mb-6">Emergency Contacts - Punjab, India</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="text-center">
-              <div className="text-lg font-semibold text-red-700 mb-2">Police</div>
-              <div className="text-2xl font-bold text-red-600">100</div>
+              <div className="text-lg font-semibold text-sky-700 mb-2">Police</div>
+              <div className="text-2xl font-bold text-sky-600">100</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold text-red-700 mb-2">Ambulance</div>
-              <div className="text-2xl font-bold text-red-600">102</div>
+              <div className="text-lg font-semibold text-sky-700 mb-2">Ambulance</div>
+              <div className="text-2xl font-bold text-sky-600">102</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold text-red-700 mb-2">Fire Department</div>
-              <div className="text-2xl font-bold text-red-600">101</div>
+              <div className="text-lg font-semibold text-sky-700 mb-2">Fire Department</div>
+              <div className="text-2xl font-bold text-sky-600">101</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold text-red-700 mb-2">Disaster Management</div>
-              <div className="text-2xl font-bold text-red-600">108</div>
+              <div className="text-lg font-semibold text-sky-700 mb-2">Disaster Management</div>
+              <div className="text-2xl font-bold text-sky-600">108</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold text-red-700 mb-2">NDRF</div>
-              <div className="text-2xl font-bold text-red-600">011-24363260</div>
+              <div className="text-lg font-semibold text-sky-700 mb-2">NDRF</div>
+              <div className="text-2xl font-bold text-sky-600">011-24363260</div>
             </div>
             <div className="text-center">
-              <div className="text-lg font-semibold text-red-700 mb-2">Punjab Disaster</div>
-              <div className="text-2xl font-bold text-red-600">0172-2704100</div>
+              <div className="text-lg font-semibold text-sky-700 mb-2">Punjab Disaster</div>
+              <div className="text-2xl font-bold text-sky-600">0172-2704100</div>
             </div>
           </div>
         </div>

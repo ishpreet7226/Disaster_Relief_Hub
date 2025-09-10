@@ -116,23 +116,70 @@ export const weatherService = {
       return weatherCache
     }
     
-    // Use provided location or default to Patiala, Punjab
-    const defaultLocation: Location = {
-      name: 'Patiala',
-      region: 'Punjab',
-      country: 'India',
-      lat: 30.7333,
-      lon: 76.7794
+    try {
+      // Use provided location or default to Patiala, Punjab
+      const defaultLocation: Location = {
+        name: 'Patiala',
+        region: 'Punjab',
+        country: 'India',
+        lat: 30.7333,
+        lon: 76.7794
+      }
+      
+      const targetLocation = location || defaultLocation
+      
+      // Build query parameters
+      const params = new URLSearchParams()
+      if (targetLocation.lat && targetLocation.lon) {
+        params.append('lat', targetLocation.lat.toString())
+        params.append('lon', targetLocation.lon.toString())
+        params.append('city', targetLocation.name)
+      }
+      if (forceRefresh) {
+        params.append('refresh', 'true')
+      }
+      
+      // Fetch from API
+      const response = await fetch(`/api/weather?${params.toString()}`)
+      
+      if (!response.ok) {
+        throw new Error('Failed to fetch weather data')
+      }
+      
+      const result = await response.json()
+      
+      if (!result.success) {
+        throw new Error(result.error || 'Failed to fetch weather data')
+      }
+      
+      const weatherData = result.data as WeatherData
+      
+      // Cache the result
+      weatherCache = weatherData
+      cacheTimestamp = now
+      
+      return weatherData
+    } catch (error) {
+      console.error('Error fetching weather from API:', error)
+      
+      // Fallback to generated data
+      const defaultLocation: Location = {
+        name: 'Patiala',
+        region: 'Punjab',
+        country: 'India',
+        lat: 30.7333,
+        lon: 76.7794
+      }
+      
+      const targetLocation = location || defaultLocation
+      const seed = getStableSeed(targetLocation)
+      const weatherData = generateRandomWeather(targetLocation, seed)
+      
+      // Cache the fallback result
+      weatherCache = weatherData
+      cacheTimestamp = now
+      
+      return weatherData
     }
-    
-    const targetLocation = location || defaultLocation
-    const seed = getStableSeed(targetLocation)
-    const weatherData = generateRandomWeather(targetLocation, seed)
-    
-    // Cache the result
-    weatherCache = weatherData
-    cacheTimestamp = now
-    
-    return weatherData
   }
 }
